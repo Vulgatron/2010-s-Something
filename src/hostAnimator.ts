@@ -38,15 +38,27 @@ export class GameShowHostAnimator {
       celebrate: this.loadPortrait(streamerCelebrateUrl),
       wince: this.loadPortrait(streamerWinceUrl),
     };
+
+    this.render();
   }
 
   private loadPortrait(src: string): { img: HTMLImageElement; ready: boolean } {
     const slot = { img: new Image(), ready: false };
+    let retried = false;
     slot.img.onload = () => {
       slot.ready = true;
       this.render();
     };
+    slot.img.onerror = () => {
+      if (!retried) {
+        retried = true;
+        slot.img.src = `${src}${src.includes('?') ? '&' : '?'}r=1`;
+      }
+    };
     slot.img.src = src;
+    if (slot.img.complete && slot.img.naturalWidth > 0) {
+      slot.ready = true;
+    }
     return slot;
   }
 
@@ -189,6 +201,22 @@ export class GameShowHostAnimator {
       ctx.translate(w * 0.5 + offsetX, h * 0.5 + offsetY);
       ctx.rotate(tilt);
       ctx.drawImage(img, -dw * 0.5, -dh * 0.5, dw, dh);
+      ctx.restore();
+    } else {
+      const grad = ctx.createLinearGradient(0, h, w, 0);
+      grad.addColorStop(0, '#833ab4');
+      grad.addColorStop(0.5, '#e1306c');
+      grad.addColorStop(1, '#fcaf45');
+      ctx.save();
+      ctx.globalAlpha = 0.22;
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#f7f6fb';
+      ctx.font = `900 ${Math.round(w * 0.24)}px "Archivo Black", Impact, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('10s', w * 0.5, h * 0.48);
       ctx.restore();
     }
 

@@ -61,9 +61,21 @@ export function initPwaInstall(options: PwaInstallOptions): PwaInstallController
     onInteract,
   } = options;
 
-  // Register auto-updating service worker for full offline precaching
+  // Register auto-updating service worker safely so SW restrictions never block app startup
   if ('serviceWorker' in navigator) {
-    registerSW({ immediate: true });
+    try {
+      registerSW({
+        immediate: true,
+        onRegisteredSW(_swUrl, registration) {
+          void registration?.update().catch(() => {});
+        },
+        onRegisterError() {
+          // Non-fatal in sandboxed or restricted environments.
+        },
+      });
+    } catch {
+      // Ignore synchronous SW registration errors.
+    }
   }
 
   let deferredPrompt: BeforeInstallPromptEvent | null =

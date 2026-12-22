@@ -193,23 +193,44 @@ class TensSomethingGame {
     const gameplayHostCanvas = document.getElementById('gameplay-host-canvas') as HTMLCanvasElement | null;
     this.fx = new ArcadeCanvasFx(bgCanvas, hostCanvas);
     this.hostAnimator = new GameShowHostAnimator(gameplayHostCanvas);
-    this.pwa = initPwaInstall({
-      installBtn: document.getElementById('btn-install') as HTMLButtonElement | null,
-      iosModal: document.getElementById('ios-install-modal'),
-      iosModalTitle: document.getElementById('ios-modal-title'),
-      iosModalSteps: document.getElementById('ios-modal-steps'),
-      iosModalCloseBtn: document.getElementById('btn-ios-modal-close') as HTMLButtonElement | null,
-      offlineToast: document.getElementById('offline-toast'),
-      onInteract: () => {
-        this.audio.unlockAndStartBgm();
-        this.audio.playClick();
-      },
-    });
 
-    this.setupListeners();
+    // Populate title Top Score and leaderboard synchronously so UI never stalls at 00000
+    this.titleHighScoreEl.textContent = String(this.records.highScore).padStart(5, '0');
+    this.updateMuteButton();
     this.updateDeviceCopy();
     this.renderLeaderboard(this.menuLeaderboardEl, -1);
+
+    // Wire all button, keyboard, and resize listeners BEFORE optional PWA registration
+    this.pwa = {
+      isModalOpen: () => false,
+      closeModal: () => {},
+    };
+    this.setupListeners();
     this.exposeWindowHandle();
+
+    try {
+      this.pwa = initPwaInstall({
+        installBtn: document.getElementById('btn-install') as HTMLButtonElement | null,
+        iosModal: document.getElementById('ios-install-modal'),
+        iosModalTitle: document.getElementById('ios-modal-title'),
+        iosModalSteps: document.getElementById('ios-modal-steps'),
+        iosModalCloseBtn: document.getElementById('btn-ios-modal-close') as HTMLButtonElement | null,
+        offlineToast: document.getElementById('offline-toast'),
+        onInteract: () => {
+          this.audio.unlockAndStartBgm();
+          this.audio.playClick();
+        },
+      });
+    } catch {
+      // Keep safe no-op PWA controller if browser restricts SW or install APIs
+    }
+
+    (window as Window & { __appBooted?: boolean }).__appBooted = true;
+    try {
+      window.sessionStorage.removeItem('tens_sw_recovered');
+    } catch {
+      // Ignore storage restrictions
+    }
 
     void this.initAsync();
     this.lastRafTime = performance.now();
@@ -1281,17 +1302,13 @@ class TensSomethingGame {
   }
 }
 
-async function bootstrap(): Promise<void> {
-  try {
-    await document.fonts.ready;
-  } catch {
-    // Proceed even if font readiness rejects.
-  }
+function bootstrap(): void {
+  if ((window as Window & { __appBooted?: boolean }).__appBooted) return;
   new TensSomethingGame();
 }
 
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', () => void bootstrap(), { once: true });
+  document.addEventListener('DOMContentLoaded', bootstrap, { once: true });
 } else {
-  void bootstrap();
+  bootstrap();
 }

@@ -18,10 +18,41 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png">
   <script>
     window.__deferredInstallPrompt = null;
+    window.__appBooted = false;
     window.addEventListener('beforeinstallprompt', function (e) {
       e.preventDefault();
       window.__deferredInstallPrompt = e;
     });
+    // One-shot recovery if an outdated Service Worker cache prevented the main module from booting
+    window.setTimeout(function () {
+      if (window.__appBooted) return;
+      try {
+        if (window.sessionStorage.getItem('tens_sw_recovered') === '1') return;
+        window.sessionStorage.setItem('tens_sw_recovered', '1');
+      } catch (err) {
+        return;
+      }
+      var tasks = [];
+      if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+        tasks.push(
+          navigator.serviceWorker.getRegistrations().then(function (regs) {
+            return Promise.all(regs.map(function (r) { return r.unregister(); }));
+          }).catch(function () {})
+        );
+      }
+      if ('caches' in window && window.caches.keys) {
+        tasks.push(
+          window.caches.keys().then(function (keys) {
+            return Promise.all(keys.map(function (k) { return window.caches.delete(k); }));
+          }).catch(function () {})
+        );
+      }
+      if (tasks.length > 0) {
+        Promise.all(tasks).finally(function () {
+          window.location.reload();
+        });
+      }
+    }, 3500);
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
