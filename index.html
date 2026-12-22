@@ -1,0 +1,1942 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="pillowfort:mobile-ready">
+  <title>2010's Something</title>
+  <meta name="description" content="12 timed rounds of 2010-2019 smartphone-era, viral apps, streaming, memes, and music nostalgia trivia plus a 10-second Lightning Round.">
+  <meta property="og:title" content="2010's Something">
+  <meta property="og:description" content="12 timed rounds of 2010-2019 smartphone-era, viral apps, streaming, memes, and music nostalgia trivia plus a 10-second Lightning Round.">
+  <meta name="theme-color" content="#0b0a10">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="2010's Something">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png">
+  <script>
+    window.__deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__deferredInstallPrompt = e;
+    });
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* 60% Dominant Neutral Dark Studio Canvas */
+      --bg-canvas: #0b0a10;
+      --surface-base: #13121b;
+
+      /* 30% Structural Surfaces & Creator Hardware */
+      --surface-card: #1b1926;
+      --surface-elevated: #242133;
+      --border-subtle: #2e2b3f;
+      --border-chrome: #494461;
+      --chrome-hi: #e4e1f0;
+      --text-main: #f7f6fb;
+      --text-muted: #aba6c2;
+
+      /* 10% Concentrated 2016 Instagram Sunset Gradient Accents */
+      --ig-purple: #833ab4;
+      --ig-magenta: #e1306c;
+      --ig-magenta-soft: rgba(225, 48, 108, 0.16);
+      --ig-coral: #f77737;
+      --ig-coral-soft: rgba(247, 119, 55, 0.16);
+      --ig-amber: #fcaf45;
+      --ig-amber-soft: rgba(252, 175, 69, 0.15);
+      --sunset-gradient: linear-gradient(90deg, #833ab4 0%, #e1306c 38%, #f77737 72%, #fcaf45 100%);
+      --sunset-btn-gradient: linear-gradient(135deg, #e1306c 0%, #f77737 58%, #fcaf45 100%);
+
+      /* Semantic Positive State Accent (always paired with explicit text labels) */
+      --creator-mint: #2ee6a6;
+      --creator-mint-soft: rgba(46, 230, 166, 0.15);
+
+      /* 2+1 Typography System */
+      --font-display: 'Archivo Black', Impact, 'Arial Black', sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      display: block;
+      z-index: 0;
+      touch-action: none;
+    }
+
+    /* Full-viewport stage container with safe-area padding */
+    .stage-shell {
+      position: relative;
+      z-index: 2;
+      width: 100vw;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding:
+        max(14px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(14px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
+    }
+
+    /* 2010s Smartphone-Era Creator Broadcast Console */
+    .broadcast-deck {
+      position: relative;
+      width: min(1040px, 100%);
+      max-height: 100%;
+      background: var(--surface-base);
+      border: 2px solid var(--border-chrome);
+      border-radius: 16px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.84),
+        0 0 0 1px rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .broadcast-deck.deck-shake {
+      animation: deckShake 0.34s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes deckShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-7px, 2px); }
+      40% { transform: translate(6px, -3px); }
+      60% { transform: translate(-5px, -1px); }
+      80% { transform: translate(4px, 2px); }
+    }
+
+    /* Signature 2016 Instagram Sunset Gradient Top Accent Trim */
+    .sunset-trim {
+      height: 5px;
+      width: 100%;
+      flex-shrink: 0;
+      background: var(--sunset-gradient);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .broadcast-deck.lightning-mode .sunset-trim {
+      background: linear-gradient(90deg, #fcaf45 0%, #f77737 50%, #e1306c 100%);
+    }
+
+    /* Top Creator Studio Console Bar */
+    .deck-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 18px;
+      background: linear-gradient(180deg, #211e30 0%, #171522 100%);
+      border-bottom: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .deck-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .deck-wordmark {
+      font-family: var(--font-display);
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      color: var(--text-main);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .deck-sep {
+      color: var(--border-chrome);
+      font-weight: 700;
+      user-select: none;
+    }
+
+    .channel-readout {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--ig-coral);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .broadcast-deck.lightning-mode .channel-readout {
+      color: var(--ig-amber);
+    }
+
+    .deck-top-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-deck-ctrl {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--surface-base);
+      border: 1px solid var(--border-chrome);
+      border-radius: 8px;
+      padding: 8px 14px;
+      min-height: 40px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .btn-deck-ctrl:hover,
+    .btn-deck-ctrl:focus-visible {
+      border-color: var(--chrome-hi);
+      outline: 2px solid var(--ig-magenta);
+      outline-offset: 1px;
+    }
+
+    .btn-deck-ctrl:active {
+      transform: scale(0.96);
+    }
+
+    .btn-deck-ctrl.muted {
+      color: var(--ig-magenta);
+      border-color: var(--ig-magenta);
+    }
+
+    .btn-deck-ctrl.btn-install {
+      color: #0b0a10;
+      background: var(--ig-amber);
+      border-color: var(--ig-amber);
+    }
+
+    .btn-deck-ctrl.btn-install:hover,
+    .btn-deck-ctrl.btn-install:focus-visible {
+      outline: 2px solid var(--chrome-hi);
+    }
+
+    /* Inner Studio Stage Viewport */
+    .deck-stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      background: var(--surface-base);
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .deck-stage.lt-wrong-flash {
+      box-shadow: inset 0 0 0 3px var(--ig-magenta), inset 0 0 48px rgba(225, 48, 108, 0.36);
+    }
+
+    .screen-view {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      gap: 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==================== TITLE SCREEN ==================== */
+    .title-view {
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px 4px;
+      gap: 16px;
+    }
+
+    .title-hero-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .host-portrait-frame {
+      width: 124px;
+      height: 124px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      padding: 2px;
+      background: var(--sunset-gradient);
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(225, 48, 108, 0.25);
+    }
+
+    #host-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 12px;
+      background: #0e0c15;
+    }
+
+    .logo-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 6px;
+      max-width: 520px;
+    }
+
+    .logo-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ig-amber);
+    }
+
+    .game-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.04;
+      color: var(--text-main);
+      text-shadow: 3px 3px 0 var(--ig-magenta);
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+    }
+
+    .title-tagline {
+      margin: 0;
+      font-size: clamp(15px, 1.9vw, 18px);
+      font-weight: 500;
+      color: var(--text-muted);
+      max-width: 600px;
+      line-height: 1.48;
+      text-wrap: balance;
+    }
+
+    .title-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .meta-stat {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meta-stat-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .meta-stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ig-amber);
+    }
+
+    .title-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Primary 2016 IG Sunset CTA Button */
+    .btn-primary-sunset {
+      font-family: var(--font-display);
+      font-size: clamp(17px, 2vw, 21px);
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      background: var(--sunset-btn-gradient);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 10px;
+      padding: 14px 42px;
+      min-height: 54px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(225, 48, 108, 0.32);
+      transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.14s ease;
+    }
+
+    .btn-primary-sunset:hover,
+    .btn-primary-sunset:focus-visible {
+      transform: translateY(-1px);
+      outline: 2px solid var(--ig-amber);
+      outline-offset: 2px;
+    }
+
+    .btn-primary-sunset:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary-sunset {
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--surface-card);
+      border: 1px solid var(--border-chrome);
+      border-radius: 10px;
+      padding: 12px 22px;
+      min-height: 48px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.14s ease;
+    }
+
+    .btn-secondary-sunset:hover,
+    .btn-secondary-sunset:focus-visible {
+      border-color: var(--ig-coral);
+      outline: 2px solid var(--ig-coral);
+      outline-offset: 1px;
+    }
+
+    .btn-secondary-sunset:active {
+      transform: scale(0.97);
+    }
+
+    .how-to-strip {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 12px;
+      max-width: 680px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .how-to-rules {
+      font-size: 14px;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .how-to-rules strong {
+      color: var(--ig-amber);
+    }
+
+    .how-to-controls {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ==================== GAMEPLAY SCREEN ==================== */
+    .play-hud {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .hud-stat {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .hud-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .hud-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(16px, 2vw, 21px);
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .hud-value.score-val {
+      color: var(--ig-amber);
+    }
+
+    .hud-value.mult-val {
+      color: var(--ig-coral);
+    }
+
+    .hud-value.mult-val.hot-mult {
+      color: var(--ig-magenta);
+    }
+
+    /* Countdown Timer Bar */
+    .timer-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .timer-track {
+      flex: 1;
+      height: 10px;
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--sunset-gradient);
+      transition: width 0.08s linear;
+    }
+
+    .timer-fill.urgent {
+      background: var(--ig-magenta);
+    }
+
+    .timer-text {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ig-amber);
+      min-width: 46px;
+      text-align: right;
+    }
+
+    .timer-text.urgent {
+      color: var(--ig-magenta);
+    }
+
+    /* Question Stage: Stream Booth Creator Cam beside Question Card */
+    .question-stage {
+      display: flex;
+      align-items: stretch;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .host-pip-box {
+      width: 158px;
+      flex-shrink: 0;
+      background: var(--surface-card);
+      border: 1px solid var(--border-chrome);
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: border-color 0.14s ease;
+    }
+
+    .host-pip-box.is-celebrate {
+      border-color: var(--creator-mint);
+    }
+
+    .host-pip-box.is-wince {
+      border-color: var(--ig-magenta);
+    }
+
+    .host-pip-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .host-cam-tag {
+      color: var(--ig-coral);
+    }
+
+    .host-pip-box.is-celebrate .host-cam-tag {
+      color: var(--creator-mint);
+    }
+
+    .host-pip-screen {
+      position: relative;
+      width: 100%;
+      max-width: 140px;
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: #0e0c15;
+    }
+
+    #gameplay-host-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .host-pip-caption {
+      width: 100%;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .host-pip-box.is-celebrate .host-pip-caption {
+      color: var(--creator-mint);
+    }
+
+    .host-pip-box.is-wince .host-pip-caption {
+      color: var(--ig-magenta);
+    }
+
+    /* Question Card — Single-elevation clean container */
+    .question-card {
+      flex: 1;
+      min-width: 0;
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .question-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .category-label {
+      color: var(--ig-coral);
+    }
+
+    .category-label.audio-mode {
+      color: var(--ig-amber);
+    }
+
+    .question-text {
+      margin: 0;
+      font-size: clamp(18px, 2.2vw, 23px);
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--text-main);
+      text-wrap: balance;
+    }
+
+    /* 2010s Streaming Audio Challenge Deck */
+    .audio-challenge-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: #111019;
+      border: 1px solid var(--ig-coral);
+      border-radius: 10px;
+      padding: 10px 14px;
+      flex-wrap: wrap;
+    }
+
+    .audio-vis-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 190px;
+    }
+
+    #audio-visualizer {
+      width: 176px;
+      height: 40px;
+      border-radius: 6px;
+      border: 1px solid var(--border-chrome);
+      flex-shrink: 0;
+      background: #0c0b12;
+    }
+
+    .audio-status-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ig-amber);
+    }
+
+    .btn-replay {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      color: #0b0a10;
+      background: var(--chrome-hi);
+      border: 1px solid #ffffff;
+      border-radius: 8px;
+      padding: 10px 16px;
+      min-height: 44px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), background 0.14s ease;
+    }
+
+    .btn-replay:hover,
+    .btn-replay:focus-visible {
+      background: #ffffff;
+      outline: 2px solid var(--ig-coral);
+      outline-offset: 1px;
+    }
+
+    .btn-replay:active {
+      transform: scale(0.96);
+    }
+
+    /* 2x2 Answer Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      min-height: 58px;
+      padding: 12px 16px;
+      background: var(--surface-card);
+      border: 1px solid var(--border-chrome);
+      border-radius: 10px;
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: clamp(15px, 1.7vw, 17px);
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition:
+        transform 0.12s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.14s ease,
+        background 0.14s ease,
+        opacity 0.14s ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .option-btn:hover:not(:disabled):not(.suppress-hover) {
+        border-color: var(--ig-coral);
+        background: var(--surface-elevated);
+        transform: translateY(-1px);
+      }
+    }
+
+    .option-btn.suppress-hover {
+      transition: none;
+    }
+
+    .option-btn:focus-visible:not(:disabled):not(.suppress-hover) {
+      border-color: var(--ig-coral);
+      background: var(--surface-elevated);
+      outline: 2px solid var(--ig-coral);
+      outline-offset: 1px;
+    }
+
+    .option-btn:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .opt-key {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+      background: var(--surface-base);
+      border: 1px solid var(--border-chrome);
+      border-radius: 6px;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .opt-label {
+      line-height: 1.3;
+      white-space: normal;
+      overflow-wrap: break-word;
+    }
+
+    .option-btn.correct {
+      border-color: var(--creator-mint);
+      background: var(--creator-mint-soft);
+    }
+
+    .option-btn.correct .opt-key {
+      background: var(--creator-mint);
+      color: #0b0a10;
+      border-color: var(--creator-mint);
+    }
+
+    .option-btn.wrong {
+      border-color: var(--ig-magenta);
+      background: var(--ig-magenta-soft);
+    }
+
+    .option-btn.wrong .opt-key {
+      background: var(--ig-magenta);
+      color: #ffffff;
+      border-color: var(--ig-magenta);
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.4;
+    }
+
+    /* Feedback Banner */
+    .feedback-banner {
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .feedback-banner.is-correct {
+      background: var(--creator-mint-soft);
+      border: 1px solid var(--creator-mint);
+    }
+
+    .feedback-banner.is-wrong {
+      background: var(--ig-magenta-soft);
+      border: 1px solid var(--ig-magenta);
+    }
+
+    .feedback-title {
+      font-family: var(--font-mono);
+      font-size: clamp(12px, 1.4vw, 14px);
+      font-weight: 800;
+    }
+
+    .feedback-banner.is-correct .feedback-title {
+      color: var(--creator-mint);
+    }
+
+    .feedback-banner.is-wrong .feedback-title {
+      color: #ff6fa1;
+    }
+
+    .feedback-detail {
+      font-size: 14px;
+      color: var(--text-main);
+      line-height: 1.42;
+    }
+
+    .play-footer-hint {
+      margin-top: auto;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* ==================== LIGHTNING ROUND ==================== */
+    .broadcast-deck.lightning-mode {
+      border-color: var(--ig-amber);
+    }
+
+    .lightning-view {
+      gap: 14px;
+      justify-content: flex-start;
+    }
+
+    .lt-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--surface-card);
+      border: 1px solid var(--ig-amber);
+      border-radius: 10px;
+      padding: 10px 16px;
+    }
+
+    .lt-badge-title {
+      font-family: var(--font-display);
+      font-size: clamp(15px, 2vw, 20px);
+      color: var(--ig-amber);
+      letter-spacing: 0.02em;
+    }
+
+    .lt-progress-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lt-pips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lt-pip {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border-chrome);
+      background: var(--surface-base);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-muted);
+      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .lt-pip.lit {
+      background: var(--creator-mint);
+      border-color: var(--creator-mint);
+      color: #0b0a10;
+      transform: scale(1.08);
+    }
+
+    .lt-progress-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    .lt-progress-label.doubled {
+      color: var(--creator-mint);
+    }
+
+    .lt-score-chip {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ig-amber);
+      white-space: nowrap;
+    }
+
+    .lt-timer-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lt-timer-track {
+      flex: 1;
+      height: 14px;
+      background: var(--surface-card);
+      border: 1px solid var(--ig-amber);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .lt-timer-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--sunset-gradient);
+    }
+
+    .lt-timer-fill.urgent {
+      background: var(--ig-magenta);
+    }
+
+    .lt-timer-text {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(16px, 2vw, 20px);
+      font-weight: 800;
+      color: var(--ig-amber);
+      min-width: 68px;
+      text-align: right;
+    }
+
+    .lt-timer-text.urgent {
+      color: var(--ig-magenta);
+    }
+
+    .lt-splash-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      background: var(--surface-card);
+      border: 1px solid var(--ig-amber);
+      border-radius: 12px;
+      padding: 24px 20px;
+    }
+
+    .lt-splash-card.is-won {
+      border-color: var(--creator-mint);
+    }
+
+    .lt-splash-card.is-lost {
+      border-color: var(--ig-magenta);
+    }
+
+    .lt-splash-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--ig-coral);
+    }
+
+    .lt-splash-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(26px, 4vw, 42px);
+      line-height: 1.1;
+      color: var(--ig-amber);
+      text-shadow: 3px 3px 0 var(--ig-magenta);
+      text-wrap: balance;
+    }
+
+    .lt-splash-card.is-won .lt-splash-title {
+      color: var(--creator-mint);
+      text-shadow: 3px 3px 0 #0a3626;
+    }
+
+    .lt-splash-card.is-lost .lt-splash-title {
+      color: var(--ig-magenta);
+      text-shadow: none;
+    }
+
+    .lt-splash-sub {
+      margin: 0;
+      font-size: clamp(15px, 2vw, 18px);
+      color: var(--text-main);
+      max-width: 540px;
+      line-height: 1.45;
+    }
+
+    .lt-score-preview {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(16px, 2vw, 21px);
+      font-weight: 800;
+      color: var(--creator-mint);
+    }
+
+    .lt-active-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .lt-question-card {
+      background: var(--surface-card);
+      border: 1px solid var(--ig-amber);
+      border-radius: 12px;
+      padding: 18px 20px;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .lt-question-card.is-wrong-flash {
+      border-color: var(--ig-magenta);
+      background: var(--ig-magenta-soft);
+    }
+
+    .lt-question-text {
+      margin: 0;
+      font-size: clamp(19px, 2.5vw, 25px);
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--text-main);
+      text-wrap: balance;
+    }
+
+    .lt-option-btn {
+      border-color: rgba(252, 175, 69, 0.45);
+    }
+
+    .lt-option-btn .opt-key {
+      color: var(--ig-amber);
+      border-color: rgba(252, 175, 69, 0.55);
+    }
+
+    /* ==================== HIGH SCORES & GAME OVER ==================== */
+    .highscores-view,
+    .gameover-view {
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      padding: 6px 4px;
+    }
+
+    .highscores-title,
+    .gameover-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3.6vw, 38px);
+      line-height: 1.1;
+      color: var(--text-main);
+      text-shadow: 3px 3px 0 var(--ig-magenta);
+      text-wrap: balance;
+    }
+
+    .callout-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .lightning-bonus-note {
+      color: var(--creator-mint);
+    }
+
+    .new-record-note {
+      color: var(--ig-amber);
+    }
+
+    .summary-rank {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ig-coral);
+      letter-spacing: 0.04em;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      width: min(720px, 100%);
+    }
+
+    .summary-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .summary-card-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .summary-card-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(16px, 2vw, 20px);
+      font-weight: 800;
+      color: var(--ig-amber);
+    }
+
+    .arcade-board {
+      width: min(560px, 100%);
+      background: var(--surface-card);
+      border: 1px solid var(--border-chrome);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .arcade-board.compact {
+      padding: 10px 14px;
+    }
+
+    .board-header,
+    .board-row {
+      display: grid;
+      grid-template-columns: 76px 1fr 120px;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .board-header {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-subtle);
+      border-radius: 0;
+      padding-bottom: 8px;
+    }
+
+    .board-row {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .arcade-board.compact .board-row {
+      font-size: 13px;
+      padding: 5px 8px;
+    }
+
+    .board-row.rank-1 {
+      color: var(--ig-amber);
+    }
+
+    .board-row.rank-2 {
+      color: var(--chrome-hi);
+    }
+
+    .board-row.rank-3 {
+      color: var(--ig-coral);
+    }
+
+    .board-row.is-new {
+      background: var(--creator-mint-soft);
+      border: 1px solid var(--creator-mint);
+      color: var(--creator-mint);
+    }
+
+    .board-rank {
+      text-align: left;
+    }
+
+    .board-name {
+      text-align: center;
+      letter-spacing: 0.16em;
+    }
+
+    .board-score {
+      text-align: right;
+    }
+
+    .board-2x-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ig-amber);
+      margin-left: 8px;
+      letter-spacing: 0;
+    }
+
+    /* 3-Character Top-5 Initials Entry */
+    .initials-entry-box {
+      width: min(560px, 100%);
+      background: var(--surface-card);
+      border: 1px solid var(--ig-amber);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .initials-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ig-amber);
+    }
+
+    .initials-form-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .initials-input {
+      width: 144px;
+      height: 46px;
+      background: var(--surface-base);
+      border: 2px solid var(--border-chrome);
+      border-radius: 8px;
+      color: var(--creator-mint);
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 800;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      padding: 0 6px 0 12px;
+      caret-color: var(--ig-amber);
+    }
+
+    .initials-input:focus {
+      outline: none;
+      border-color: var(--ig-amber);
+    }
+
+    .btn-save-initials {
+      font-family: var(--font-display);
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      color: #0b0a10;
+      background: var(--ig-amber);
+      border: 2px solid #0b0a10;
+      border-radius: 8px;
+      padding: 10px 22px;
+      min-height: 46px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s ease;
+    }
+
+    .btn-save-initials:active {
+      transform: scale(0.96);
+    }
+
+    /* iOS Safari Install Guide Modal */
+    .ios-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(8, 7, 13, 0.85);
+      backdrop-filter: blur(4px);
+    }
+
+    .ios-modal-card {
+      width: min(400px, 100%);
+      background: var(--surface-base);
+      border: 2px solid var(--ig-coral);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .ios-modal-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--text-main);
+    }
+
+    .ios-modal-steps {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--text-main);
+    }
+
+    .ios-modal-steps li {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .ios-modal-steps strong {
+      color: var(--ig-amber);
+    }
+
+    .ios-modal-close {
+      font-family: var(--font-display);
+      font-size: 14px;
+      color: #ffffff;
+      background: var(--sunset-btn-gradient);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 8px;
+      padding: 12px 18px;
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Offline Connectivity Indicator */
+    .offline-toast {
+      position: fixed;
+      left: max(14px, env(safe-area-inset-left));
+      bottom: max(14px, env(safe-area-inset-bottom));
+      z-index: 55;
+      background: var(--surface-base);
+      border: 1px solid var(--ig-amber);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ig-amber);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Reduced Motion Support */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Compact Landscape & Small Height */
+    @media (max-height: 500px) {
+      .stage-shell {
+        padding: 6px 10px;
+      }
+      .deck-top-bar {
+        padding: 6px 12px;
+      }
+      .deck-stage {
+        padding: 10px 14px;
+      }
+      .screen-view {
+        gap: 8px;
+      }
+      .host-portrait-frame {
+        width: 80px;
+        height: 80px;
+      }
+      .game-title {
+        font-size: 28px;
+      }
+      .title-tagline {
+        font-size: 14px;
+      }
+      .btn-primary-sunset {
+        padding: 10px 28px;
+        min-height: 44px;
+        font-size: 16px;
+      }
+      .hud-stat {
+        padding: 5px 8px;
+      }
+      .host-pip-box {
+        width: 104px;
+        padding: 5px;
+      }
+      .host-pip-screen {
+        max-width: 90px;
+      }
+      .question-card {
+        padding: 10px 14px;
+        gap: 6px;
+      }
+      .question-text {
+        font-size: 16px;
+      }
+      .option-btn {
+        min-height: 44px;
+        padding: 8px 12px;
+        font-size: 14px;
+      }
+      .play-footer-hint {
+        display: none;
+      }
+      .summary-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .summary-card {
+        padding: 8px;
+      }
+    }
+
+    /* Portrait Phone */
+    @media (max-width: 640px) {
+      .stage-shell {
+        padding:
+          max(8px, env(safe-area-inset-top))
+          max(8px, env(safe-area-inset-right))
+          max(8px, env(safe-area-inset-bottom))
+          max(8px, env(safe-area-inset-left));
+      }
+      .deck-top-bar {
+        padding: 8px 12px;
+      }
+      .deck-wordmark {
+        font-size: 13px;
+      }
+      .channel-readout {
+        font-size: 11px;
+      }
+      .btn-deck-ctrl {
+        padding: 6px 10px;
+        font-size: 11px;
+        min-height: 36px;
+      }
+      .deck-stage {
+        padding: 14px;
+      }
+      .logo-stack {
+        align-items: center;
+        text-align: center;
+      }
+      .play-hud {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .question-stage {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .host-pip-box {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 6px 10px;
+      }
+      .host-pip-screen {
+        width: 60px;
+        height: 60px;
+        max-width: 60px;
+        flex-shrink: 0;
+        order: -1;
+      }
+      .host-pip-header {
+        width: auto;
+        flex-shrink: 0;
+        gap: 6px;
+      }
+      .host-pip-caption {
+        width: auto;
+        flex: 1;
+        text-align: right;
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .lt-header {
+        justify-content: center;
+      }
+    }
+
+    /* Dedicated Landscape Phone Fit-to-Screen Layout */
+    @media (orientation: landscape) and (max-height: 500px) {
+      .broadcast-deck {
+        height: 100%;
+        max-height: 100%;
+      }
+      .deck-stage {
+        overflow: hidden;
+        padding: 8px 12px;
+      }
+      .play-hud {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .question-stage {
+        flex: 1;
+        min-height: 0;
+        gap: 10px;
+      }
+      .options-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      #view-play:has(#feedback-banner:not(.hidden)) .options-grid {
+        display: none;
+      }
+      #feedback-banner {
+        flex: 1;
+        min-height: 0;
+        justify-content: center;
+        overflow-y: auto;
+      }
+    }
+
+    /* Unfolded Foldable / Mid-Size Landscape */
+    @media (orientation: landscape)
+      and (min-width: 621px)
+      and (max-width: 1100px)
+      and (min-height: 481px)
+      and (max-height: 900px) {
+      .broadcast-deck {
+        width: 100%;
+        max-width: 100%;
+        height: 100%;
+      }
+      #view-play:has(#feedback-banner:not(.hidden)) .options-grid {
+        display: none;
+      }
+      #view-play:has(#feedback-banner:not(.hidden)) #feedback-banner {
+        flex: 1 1 auto;
+        min-height: 0;
+        justify-content: center;
+        overflow-y: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <main class="stage-shell">
+    <section id="broadcast-deck" class="broadcast-deck" aria-label="2010's Something 2010-2019 Trivia">
+      <div class="sunset-trim" aria-hidden="true"></div>
+      <header class="deck-top-bar">
+        <div class="deck-brand-group">
+          <span class="deck-wordmark">2010's Something</span>
+          <span class="deck-sep" aria-hidden="true">/</span>
+          <span id="channel-readout" class="channel-readout">LIVE 10 · Studio Menu</span>
+        </div>
+        <div class="deck-top-controls">
+          <button id="btn-install" class="btn-deck-ctrl btn-install hidden" type="button" aria-label="Install App">Install App</button>
+          <button id="btn-mute" class="btn-deck-ctrl" type="button" aria-label="Toggle Sound">SFX: ON</button>
+        </div>
+      </header>
+
+      <div id="deck-stage" class="deck-stage">
+        <!-- TITLE / MENU VIEW -->
+        <div id="view-title" class="screen-view title-view">
+          <div class="title-hero-row">
+            <div class="host-portrait-frame" aria-hidden="true">
+              <canvas id="host-canvas" width="248" height="248"></canvas>
+            </div>
+            <div class="logo-stack">
+              <span class="logo-kicker">2010–2019 Smartphone &amp; Viral Era Trivia</span>
+              <h1 class="game-title">2010's Something</h1>
+            </div>
+          </div>
+
+          <p class="title-tagline">
+            12 timed rounds of pure 2010s nostalgia—from Instagram filters, Vine loops, and EDM drops to Pokémon GO and binge-watching—plus a 10-second 2X Lightning Round.
+          </p>
+
+          <div class="title-meta-row">
+            <div class="meta-stat">
+              <span class="meta-stat-label">Top Score</span>
+              <span id="title-highscore" class="meta-stat-val">00000</span>
+            </div>
+          </div>
+
+          <div class="title-actions-row">
+            <button id="btn-play" class="btn-primary-sunset" type="button">Play</button>
+            <button id="btn-view-scores" class="btn-secondary-sunset" type="button">High Scores</button>
+          </div>
+
+          <div class="how-to-strip">
+            <div class="how-to-rules">
+              Answer fast to stack <strong>1X–4X Multipliers</strong>. Clear Q12 to enter the <strong>10s 2X Lightning Round</strong>.
+            </div>
+            <div id="title-controls-hint" class="how-to-controls">
+              Click or press 1–4 to answer · R replays audio · M mutes sound
+            </div>
+          </div>
+        </div>
+
+        <!-- QUIZ GAMEPLAY VIEW -->
+        <div id="view-play" class="screen-view hidden">
+          <div class="play-hud" aria-label="Score and Streak">
+            <div class="hud-stat">
+              <span class="hud-label">Score</span>
+              <span id="hud-score" class="hud-value score-val">00000</span>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-label">Streak</span>
+              <span id="hud-streak" class="hud-value">0</span>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-label">Multiplier</span>
+              <span id="hud-mult" class="hud-value mult-val">1X</span>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-label">Round</span>
+              <span id="hud-progress" class="hud-value">1/12</span>
+            </div>
+          </div>
+
+          <div class="timer-row" aria-label="Round Countdown">
+            <div class="timer-track">
+              <div id="hud-timer-fill" class="timer-fill"></div>
+            </div>
+            <div id="hud-timer-text" class="timer-text">15s</div>
+          </div>
+
+          <div class="question-stage">
+            <aside id="host-pip-box" class="host-pip-box" aria-label="2010s Stream Booth Host">
+              <div class="host-pip-header">
+                <span>Stream Booth</span>
+                <span class="host-cam-tag">CREATOR CAM</span>
+              </div>
+              <div class="host-pip-screen">
+                <canvas id="gameplay-host-canvas" width="256" height="256" aria-label="Animated 2010s Streamer Host"></canvas>
+              </div>
+              <div id="host-pip-caption" class="host-pip-caption">LIVE</div>
+            </aside>
+
+            <div class="question-card">
+              <div class="question-meta-row">
+                <span id="question-category" class="category-label">10s MEMES &amp; VIRAL</span>
+                <span aria-hidden="true">·</span>
+                <span id="question-round-note">2010–2019 Edition</span>
+              </div>
+              <h2 id="question-text" class="question-text">Loading 2010s stream...</h2>
+
+              <div id="audio-challenge-box" class="audio-challenge-box hidden">
+                <div class="audio-vis-wrap">
+                  <canvas id="audio-visualizer" width="176" height="40" aria-label="Audio Spectrum Visualizer"></canvas>
+                  <span id="audio-status-label" class="audio-status-label">Now Playing 2010s Mix...</span>
+                </div>
+                <button id="btn-replay-clip" class="btn-replay" type="button">Replay Clip</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="options-grid" role="group" aria-label="Answer Choices">
+            <button id="opt-0" class="option-btn" type="button">
+              <span class="opt-key">1</span>
+              <span class="opt-label">Option A</span>
+            </button>
+            <button id="opt-1" class="option-btn" type="button">
+              <span class="opt-key">2</span>
+              <span class="opt-label">Option B</span>
+            </button>
+            <button id="opt-2" class="option-btn" type="button">
+              <span class="opt-key">3</span>
+              <span class="opt-label">Option C</span>
+            </button>
+            <button id="opt-3" class="option-btn" type="button">
+              <span class="opt-key">4</span>
+              <span class="opt-label">Option D</span>
+            </button>
+          </div>
+
+          <div id="feedback-banner" class="feedback-banner hidden" aria-live="polite">
+            <div id="feedback-title" class="feedback-title"></div>
+            <div id="feedback-detail" class="feedback-detail"></div>
+          </div>
+
+          <div id="play-controls-hint" class="play-footer-hint">
+            Keys 1–4 answer · R replay audio · M mute
+          </div>
+        </div>
+
+        <!-- 10-SECOND LIGHTNING ROUND VIEW -->
+        <div id="view-lightning" class="screen-view lightning-view hidden" aria-label="Lightning Round">
+          <div class="lt-header">
+            <div class="lt-badge-title">Lightning Round</div>
+            <div class="lt-progress-group">
+              <div class="lt-pips" aria-hidden="true">
+                <span id="lt-pip-0" class="lt-pip">1</span>
+                <span id="lt-pip-1" class="lt-pip">2</span>
+                <span id="lt-pip-2" class="lt-pip">3</span>
+              </div>
+              <span id="lt-progress-label" class="lt-progress-label">0/3 to 2X Score</span>
+            </div>
+            <div id="lt-score-chip" class="lt-score-chip">Score: 00000</div>
+          </div>
+
+          <div class="lt-timer-row" aria-label="Lightning Countdown">
+            <div class="lt-timer-track">
+              <div id="lt-timer-fill" class="lt-timer-fill"></div>
+            </div>
+            <div id="lt-timer-text" class="lt-timer-text">10.0s</div>
+          </div>
+
+          <!-- Intro Panel -->
+          <div id="lt-intro-panel" class="lt-splash-card">
+            <div class="lt-splash-kicker">Bonus Round · Double Your Score</div>
+            <h2 class="lt-splash-title">Lightning Round</h2>
+            <p class="lt-splash-sub">
+              Nail <strong>3 rapid-fire 2010s questions</strong> before <strong>10.0 seconds</strong> run out to <strong>double (2X)</strong> your total score.
+            </p>
+            <div id="lt-intro-preview" class="lt-score-preview">0 → 0 (2X)</div>
+            <button id="btn-lt-go" class="btn-primary-sunset" type="button">Start Round</button>
+          </div>
+
+          <!-- Rapid-Fire Question Panel -->
+          <div id="lt-active-panel" class="lt-active-panel hidden">
+            <div id="lt-question-card" class="lt-question-card">
+              <h2 id="lt-question-text" class="lt-question-text">Rapid-fire question...</h2>
+            </div>
+
+            <div class="options-grid" role="group" aria-label="Lightning Answer Choices">
+              <button id="lt-opt-0" class="option-btn lt-option-btn" type="button">
+                <span class="opt-key">1</span>
+                <span class="opt-label">Choice A</span>
+              </button>
+              <button id="lt-opt-1" class="option-btn lt-option-btn" type="button">
+                <span class="opt-key">2</span>
+                <span class="opt-label">Choice B</span>
+              </button>
+              <button id="lt-opt-2" class="option-btn lt-option-btn" type="button">
+                <span class="opt-key">3</span>
+                <span class="opt-label">Choice C</span>
+              </button>
+              <button id="lt-opt-3" class="option-btn lt-option-btn" type="button">
+                <span class="opt-key">4</span>
+                <span class="opt-label">Choice D</span>
+              </button>
+            </div>
+
+            <div id="lt-controls-hint" class="play-footer-hint">
+              Rapid fire! Click or press 1–4 · Wrong answers keep going
+            </div>
+          </div>
+
+          <!-- Result Panel -->
+          <div id="lt-result-panel" class="lt-splash-card hidden" aria-live="polite">
+            <div id="lt-result-kicker" class="lt-splash-kicker">Lightning Bonus</div>
+            <h2 id="lt-result-title" class="lt-splash-title">2X Score Doubled!</h2>
+            <p id="lt-result-sub" class="lt-splash-sub">Unbelievable 2010s reflexes!</p>
+            <div id="lt-result-score" class="lt-score-preview">1000 → 2000</div>
+          </div>
+        </div>
+
+        <!-- HIGH SCORES VIEW -->
+        <div id="view-highscores" class="screen-view highscores-view hidden" aria-label="Top 5 High Scores">
+          <h2 class="highscores-title">Top 5 Leaderboard</h2>
+          <div id="menu-leaderboard" class="arcade-board" role="table" aria-label="Top 5 High Scores"></div>
+          <button id="btn-scores-back" class="btn-primary-sunset" type="button">Back</button>
+        </div>
+
+        <!-- END-OF-RUN SUMMARY VIEW -->
+        <div id="view-gameover" class="screen-view gameover-view hidden">
+          <h2 class="gameover-title">Stream Complete</h2>
+
+          <div class="callout-row">
+            <span id="lightning-bonus-badge" class="lightning-bonus-note hidden">2X Lightning Bonus Won</span>
+            <span id="new-record-badge" class="new-record-note hidden">New High Score</span>
+            <span id="sum-rank" class="summary-rank">Rank: Verified Creator</span>
+          </div>
+
+          <div id="initials-entry-box" class="initials-entry-box hidden">
+            <div class="initials-label">Top 5 Score! Enter your 3-letter initials</div>
+            <div class="initials-form-row">
+              <input id="initials-input" class="initials-input" type="text" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="10S" aria-label="Enter 3 initials">
+              <button id="btn-save-initials" class="btn-save-initials" type="button">Save</button>
+            </div>
+          </div>
+
+          <div class="summary-grid">
+            <div class="summary-card">
+              <span class="summary-card-label">Final Score</span>
+              <span id="sum-score" class="summary-card-val">0</span>
+            </div>
+            <div class="summary-card">
+              <span class="summary-card-label">High Score</span>
+              <span id="sum-high" class="summary-card-val">0</span>
+            </div>
+            <div class="summary-card">
+              <span class="summary-card-label">Best Streak</span>
+              <span id="sum-streak" class="summary-card-val">0</span>
+            </div>
+            <div class="summary-card">
+              <span class="summary-card-label">Accuracy</span>
+              <span id="sum-accuracy" class="summary-card-val">0%</span>
+            </div>
+          </div>
+
+          <div id="gameover-leaderboard" class="arcade-board compact" role="table" aria-label="Top 5 High Scores"></div>
+
+          <button id="btn-play-again" class="btn-primary-sunset" type="button">Play Again</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="ios-install-modal" class="ios-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ios-modal-title">
+    <div class="ios-modal-card">
+      <h2 id="ios-modal-title" class="ios-modal-title">Install 2010's Something</h2>
+      <ol id="ios-modal-steps" class="ios-modal-steps">
+        <li>1. Tap the <strong>Share</strong> button in Safari's toolbar.</li>
+        <li>2. Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+        <li>3. Tap <strong>Add</strong> to play 2010's Something offline anytime.</li>
+      </ol>
+      <button id="btn-ios-modal-close" class="ios-modal-close" type="button">Close</button>
+    </div>
+  </div>
+
+  <div id="offline-toast" class="offline-toast hidden" role="status" aria-live="polite">
+    Offline Mode · Playing from local cache
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
