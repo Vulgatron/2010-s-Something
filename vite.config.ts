@@ -3,9 +3,11 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig(({ command }) => {
   const isBuild = command === 'build';
+  const base = isBuild ? process.env.VITE_BASE || './' : '/';
+  const manifestScope = base === './' ? './' : base;
 
   return {
-    base: '/',
+    base,
     plugins: [
       VitePWA({
         registerType: 'autoUpdate',
@@ -17,7 +19,7 @@ export default defineConfig(({ command }) => {
           'pwa-maskable-512x512.png',
         ],
         manifest: {
-          id: '/',
+          id: manifestScope,
           name: "2010's Something",
           short_name: "2010's Something",
           description:
@@ -26,25 +28,25 @@ export default defineConfig(({ command }) => {
           background_color: '#0b0a10',
           display: 'standalone',
           orientation: 'any',
-          start_url: '/',
-          scope: '/',
+          start_url: manifestScope,
+          scope: manifestScope,
           categories: ['games', 'entertainment'],
           prefer_related_applications: false,
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: 'pwa-192x192.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: 'pwa-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: 'pwa-maskable-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
@@ -53,8 +55,9 @@ export default defineConfig(({ command }) => {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,jpg,jpeg,webp,svg,woff,woff2}'],
+          globIgnores: ['assets/aistudio/**'],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
-          navigateFallback: isBuild ? '/index.html' : null,
+          navigateFallback: isBuild ? 'index.html' : null,
           cleanupOutdatedCaches: true,
           clientsClaim: true,
           skipWaiting: true,
